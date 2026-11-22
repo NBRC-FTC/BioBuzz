@@ -25,10 +25,10 @@ public class AprilTagWebcam {
         this.telemetry = telemetry;
 
         aprilTagProcessor = new AprilTagProcessor.Builder()
-                .setDrawTagID(true)
-                .setDrawTagOutline(true)
-                .setDrawAxes(true)
-                .setDrawCubeProjection(true)
+                .setDrawTagID(false)
+                .setDrawTagOutline(false)
+                .setDrawAxes(false)
+                .setDrawCubeProjection(false)
                 .setOutputUnits(DistanceUnit.INCH, AngleUnit.DEGREES)
                 .build();
 
@@ -44,6 +44,7 @@ public class AprilTagWebcam {
         VisionPortal.Builder builder = new VisionPortal.Builder();
         builder.setCamera(hwMap.get(WebcamName.class, "Vision"));
         builder.setCameraResolution(new Size(640 , 480));
+        builder.enableLiveView(false);
         builder.addProcessor(aprilTagProcessor);
 
         visionPortal = builder.build();

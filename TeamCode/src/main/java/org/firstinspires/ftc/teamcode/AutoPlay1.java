@@ -57,7 +57,6 @@ public class AutoPlay1 extends LinearOpMode {
                 telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
                 telemetry.addData("Path number", follower.pathIndex());
             }
-
             telemetry.update();
         }
     }

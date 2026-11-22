@@ -23,13 +23,9 @@ import org.firstinspires.ftc.teamcode.subsystems.TubeMotor;
 public class AutoPlay5 extends LinearOpMode {
 
     private Follower follower;
-
     private final PoseFactory poseFactory = PoseFactory.degrees();
-
     private final Pose startingPoint5 = poseFactory.of(58, 135, 270);
     private final Pose startingMidPoint5 = poseFactory.of(58, 125, 270);
-    //private final Pose startingSpot3ToShoot = poseFactory.of(57.9542, 24.1461, 90);
-    //private final Pose launchingToLoadingZoneStart = poseFactory.of(57.9542, 24.1461, 90);
     private final Pose loadingZoneA = poseFactory.of(6, 120, 0);
     private final Pose launchingToLoadingZoneControl1 = poseFactory.of(20.456, 23.0935, 0);
     private Launcher launcher;
@@ -65,10 +61,7 @@ public class AutoPlay5 extends LinearOpMode {
             follower.update();
             Scheduler.execute();
 
-            //telemetry.addData("End X", follower.currentPath().endPose().x());
             telemetry.addData("x", follower.pose().x());
-
-            //telemetry.addData("End Y", follower.currentPath().endPose().y());
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
 
@@ -76,21 +69,17 @@ public class AutoPlay5 extends LinearOpMode {
                 telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
                 telemetry.addData("Path number", follower.pathIndex());
             }
-
             telemetry.update();
         }
     }
 
-  //  public Path startingSpotToLoadingZoneB() {
-       // return Paths.line(startingPoint, startingSpot3ToShoot).linear(startingPoint, startingSpot3ToShoot);
-  //  }
     public Path startingSpot5ToLoadingZoneMidPoint5() {
         return Paths.line(startingPoint5, startingMidPoint5).linear(startingPoint5, startingMidPoint5);
         //return Paths.curve(startingPoint, launchingToLoadingZoneControl1, loadingZoneB).linear(startingPoint, loadingZoneB);
     }
- public Path startingMidPointSpot5ToLoadingZoneA() {
-    return Paths.line(startingMidPoint5, loadingZoneA).linear(startingPoint5, loadingZoneA);
-    //return Paths.curve(startingPoint, launchingToLoadingZoneControl1, loadingZoneB).linear(startingPoint, loadingZoneB);
-}
+     public Path startingMidPointSpot5ToLoadingZoneA() {
+        return Paths.line(startingMidPoint5, loadingZoneA).linear(startingPoint5, loadingZoneA);
+        //return Paths.curve(startingPoint, launchingToLoadingZoneControl1, loadingZoneB).linear(startingPoint, loadingZoneB);
+    }
 }
 

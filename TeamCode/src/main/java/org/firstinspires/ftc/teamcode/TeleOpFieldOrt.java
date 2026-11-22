@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.util.Range;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp -Field Ort")
 public class TeleOpFieldOrt extends OpMode {
-    final double DESIRED_DISTANCE = 30.0; //  this is how close the camera should get to the target (inches)
+    final double DESIRED_DISTANCE = 65.0; //  this is how close the camera should get to the target (inches)
 
     //  Set the GAIN constants to control the relationship between the measured position error, and how much power is
     //  applied to the drive motors to correct the error.
@@ -99,12 +99,17 @@ public class TeleOpFieldOrt extends OpMode {
             //tubemotor off
             tubemotor.off().schedule();
         }
+
         if (gamepad1.optionsWasPressed()){
             alliance = "BLUE"; //blue
-            gamepad1.setLedColor(0,0,255,-1);
         } else if (gamepad1.shareWasPressed()) {
             alliance = "RED"; //red
-            gamepad1.setLedColor(255,0,0,-1);
+        }
+
+        if (alliance.equals("RED")){
+            gamepad1.setLedColor(255,0,0,-1); //red
+        } else {
+            gamepad1.setLedColor(0,0,255,-1); //blue
         }
 
         if (gamepad1.right_bumper) {
@@ -156,16 +161,13 @@ public class TeleOpFieldOrt extends OpMode {
             drive  = Range.clip(rangeError * SPEED_GAIN, -MAX_AUTO_SPEED, MAX_AUTO_SPEED);
             turn   = Range.clip(headingError * TURN_GAIN, -MAX_AUTO_TURN, MAX_AUTO_TURN) ;
             strafe = Range.clip(-yawError * STRAFE_GAIN, -MAX_AUTO_STRAFE, MAX_AUTO_STRAFE);
-/*
-            DrivePowers powers = ManualDrive.fieldCentric(
+
+            follower.manual(
                     drive,
                     strafe,
-                    turn,
-                    follower.pose().heading()
+                    turn
             );
 
-            follower.manual(powers);
-*/
             telemetry.addData("Auto","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
         } else {
             // drive using manual POV Joystick mode.  Slow things down to make the robot more controlable.
@@ -173,33 +175,32 @@ public class TeleOpFieldOrt extends OpMode {
             drive = -gamepad1.left_stick_y  * speed;
             turn   = -gamepad1.right_stick_x  * speed;
             strafe = -gamepad1.left_stick_x  * speed;
-/*
+
             DrivePowers powers = ManualDrive.fieldCentric(
-                    -gamepad1.left_stick_y  * speed,
+                    drive,
+                    strafe,
+                    turn,
+                   /* -gamepad1.left_stick_y  * speed,
                     -gamepad1.left_stick_x  * speed,
                     -gamepad1.right_stick_x  * speed,
+                    */
                     follower.pose().heading()
+
             );
 
+            telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
             follower.manual(powers);
- */
+
             //drive  = -gamepad1.left_stick_y  / 2.0;  // Reduce drive rate to 50%.
           //  strafe = -gamepad1.left_stick_x  / 2.0;  // Reduce strafe rate to 50%.
 //turn   = -gamepad1.right_stick_x / 3.0;  // Reduce turn rate to 33%.
             // telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
         }
 
-        DrivePowers powers = ManualDrive.fieldCentric(
-                drive,
-                strafe,
-                turn,
-                follower.pose().heading()
-        );
-
-        follower.manual(powers);
+        //follower.manual(powers);
 
         // relocalise button
-        if (gamepad1.startWasPressed()){
+        if (gamepad1.psWasPressed()){
             Pose cornerPose = new Pose(10.5, 10.5,Math.toRadians(0));
             follower.setPose(cornerPose);//overides our pose
         }
@@ -208,9 +209,9 @@ public class TeleOpFieldOrt extends OpMode {
 
         Pose robotPose = follower.pose();// returns a pose object
         telemetry.addData("Alliance", alliance);
-        telemetry.addData("Robot X", robotPose.x());
-        telemetry.addData("Robot Y", robotPose.y());
-        telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
+        //telemetry.addData("Robot X", robotPose.x());
+        //telemetry.addData("Robot Y", robotPose.y());
+        //telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
         telemetry.addData("launcher actual velocity", launcher.getVelocity());
         telemetry.addData("launcher target velocity", launcher.getTargetVelocity());
     }
