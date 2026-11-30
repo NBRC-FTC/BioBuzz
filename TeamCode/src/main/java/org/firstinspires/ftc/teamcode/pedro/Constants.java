@@ -35,10 +35,36 @@ public class Constants {
         //c.angularScalar.set(0.989);
         c.linearScalar.set(1.2);
         c.angularScalar.set(1.0);
-        c.offset.set(new Pose(-4.2, 0.6,Math.toRadians(90)));
+        //c.offset.set(new Pose(-4.2, 0.6,Math.toRadians(90)));
+        c.offset.set(new Pose(4.2, -0.6,Math.toRadians(-90)));
         c.linearUnit.set(DistanceUnit.INCH);
     });
+    public static ForesightConfig foresightConfig = new ForesightConfig(
+            c -> {
+                Controller primaryTranslationalForward = Controller.proportional(0.24009745094258067);
+                Controller secondaryTranslationalForward = Controller.proportional(0.08870959260123801);
+                Controller primaryTranslationalLateral = Controller.proportional(0.3490706518803146);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.12897227853017393);
 
+                c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
+                c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
+
+                c.coast.set(Controller.proportionalFeedforward(0.013478751840393157));
+                c.brake.set(Controller.proportionalFeedforward(0.011456939064334183));
+
+                c.headingFeedback.set(Controller.proportional(4.280515947882444));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.25114964647742155, -0.06107300789997399));
+
+                c.linearBrakeCoefficients.set(Matrix.diag(0.0698685109318734, 0.05140160740273773));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0014936133382797414, 0.0017302075533975078));
+
+                c.maxAchievableForwardVelocity.set(73.08142464654887);
+                c.maxAchievableStrafeVelocity.set(52.439588199241676);
+                c.naturalForwardDeceleration.set(31.82048042656783);
+                c.naturalStrafeDeceleration.set(71.23764249273147);
+            }
+    );
+    /*
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
                 Controller primaryTranslationalForward = Controller.proportional(0.21643388107930342);
@@ -64,7 +90,7 @@ public class Constants {
                 c.naturalStrafeDeceleration.set(72.7278701506202);
             }
     );
-
+*/
     public static Follower create(HardwareMap h) {
 
         return new Follower(

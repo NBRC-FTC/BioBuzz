@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.util.Range;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp -Field Ort")
 public class TeleOpFieldOrt extends OpMode {
-    final double DESIRED_DISTANCE = 65.0; //  this is how close the camera should get to the target (inches)
+    final double DESIRED_DISTANCE = 59.4; //  this is how close the camera should get to the target (inches)
 
     //  Set the GAIN constants to control the relationship between the measured position error, and how much power is
     //  applied to the drive motors to correct the error.
@@ -144,13 +144,13 @@ public class TeleOpFieldOrt extends OpMode {
             telemetry.addData("Bearing","%3.0f degrees", targetBearing);
             telemetry.addData("Yaw","%3.0f degrees", targetYaw);
 
-            gamepad1.rumble(0, .2, 100);
+            gamepad1.rumble(0, .01, 100);
         } else {
             telemetry.addData("\n>","Drive using joysticks to find valid target\n");
         }
 
         // If Left Bumper is being pressed, AND we have found the desired target, Drive to target Automatically .
-        if (gamepad1.left_bumper && targetFound) {
+        if (gamepad1.left_trigger_pressed && targetFound) {
 
             // Determine heading, range and Yaw (tag image rotation) error so we can use them to control the robot automatically.
             double  rangeError      = targetRange - DESIRED_DISTANCE;
