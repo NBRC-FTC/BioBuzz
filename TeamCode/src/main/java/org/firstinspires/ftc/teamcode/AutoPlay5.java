@@ -16,6 +16,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 import org.firstinspires.ftc.teamcode.subsystems.TubeMotor;
 
@@ -25,23 +26,38 @@ public class AutoPlay5 extends LinearOpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startingPoint5 = poseFactory.of(58, 135, 270);
-    private final Pose startingMidPoint5 = poseFactory.of(58, 125, 270);
-    private final Pose loadingZoneA = poseFactory.of(6, 120, 0);
+    private final Pose startingMidPoint5 = poseFactory.of(58, 120, 270);
+    private final Pose loadingZoneA = poseFactory.of(20, 120, 0);
     private final Pose launchingToLoadingZoneControl1 = poseFactory.of(20.456, 23.0935, 0);
     private Launcher launcher;
     private TubeMotor tubeMotor;
-
+    private Intake intake;
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                waitMs(18000),
-                launcher.on(),
-                waitMs(4500),
-                tubeMotor.on(),
-                waitMs(3000),
-                launcher.off(),
-                tubeMotor.off(),
+//                waitMs(18000),
                 follow(follower, startingSpot5ToLoadingZoneMidPoint5()),
+                launcher.on(),
+                waitMs(6500),
+                intake.on(),
+                tubeMotor.on(),
+                waitMs(250),
+                tubeMotor.off(),
+                waitMs(1000),
+                tubeMotor.on(),
+                waitMs(250),
+                tubeMotor.off(),
+                waitMs(1000),
+                tubeMotor.on(),
+                waitMs(250),
+                tubeMotor.off(),
+                waitMs(1000),
+                tubeMotor.on(),
+                waitMs(1000),
+                tubeMotor.off(),
+                waitMs(1000),
+                intake.off(),
+                launcher.off(),
                 follow(follower, startingMidPointSpot5ToLoadingZoneA())
         );
     }
@@ -54,6 +70,7 @@ public class AutoPlay5 extends LinearOpMode {
         follower.update();
         launcher = new Launcher(hardwareMap);
         tubeMotor = new TubeMotor(hardwareMap);
+        intake = new Intake(hardwareMap);
         waitForStart();
         schedule(autoRoutine());
 

@@ -37,7 +37,7 @@ public class AutoPlay3 extends LinearOpMode {
     private TubeMotor tubeMotor;
 
     // Autonomous routine
-    public Command autoRoutine() {
+    /*public Command autoRoutine() {
         return sequential(
                 launcher.on(),
                 waitMs(3000),
@@ -45,6 +45,33 @@ public class AutoPlay3 extends LinearOpMode {
                 waitMs(3000),
                 launcher.off(),
                 tubeMotor.off(),
+                follow(follower, startingSpotToLoadingZoneB())
+        );
+    }
+*/
+    public Command autoRoutine() {
+        return sequential(
+                launcher.on(),
+                waitMs(7000),
+                //one ball
+                tubeMotor.on(),
+                waitMs(250),
+                tubeMotor.off(),
+                waitMs(1000),
+                tubeMotor.on(),
+                waitMs(250),
+                tubeMotor.off(),
+                waitMs(1000),
+                tubeMotor.on(),
+                waitMs(250),
+                tubeMotor.off(),
+                waitMs(1000),
+                tubeMotor.on(),
+                waitMs(1000),
+                tubeMotor.off(),
+                waitMs(1000),
+
+                launcher.off(),
                 follow(follower, startingSpotToLoadingZoneB())
         );
     }

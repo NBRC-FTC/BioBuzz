@@ -29,16 +29,24 @@ public class Constants {
         c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
         c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
     });
+//    public static OTOSConfig localizerConfig = new OTOSConfig(c -> {
+//        c.name.set("SparkFunOTOS");
+//        //c.linearScalar.set(.922158);
+//        //c.angularScalar.set(0.989);
+//        c.linearScalar.set(1.0);
+//        c.angularScalar.set(1.0);
+//        //c.offset.set(new Pose(-4.2, 0.6,Math.toRadians(90)));
+//        c.offset.set(new Pose(4.2, -0.6,Math.toRadians(-90)));
+//        c.linearUnit.set(DistanceUnit.INCH);
+//    });
     public static OTOSConfig localizerConfig = new OTOSConfig(c -> {
         c.name.set("SparkFunOTOS");
-        //c.linearScalar.set(.922158);
-        //c.angularScalar.set(0.989);
-        c.linearScalar.set(1.2);
-        c.angularScalar.set(1.0);
-        //c.offset.set(new Pose(-4.2, 0.6,Math.toRadians(90)));
-        c.offset.set(new Pose(4.2, -0.6,Math.toRadians(-90)));
+        c.linearScalar.set(0.9654602609956501);
+        c.angularScalar.set(0.9880548725054085);
+        c.offset.set(new Pose(-0.0, -0.0, -1.5707963267948966));
         c.linearUnit.set(DistanceUnit.INCH);
     });
+    /*
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
                 Controller primaryTranslationalForward = Controller.proportional(0.24009745094258067);
@@ -64,7 +72,9 @@ public class Constants {
                 c.naturalStrafeDeceleration.set(71.23764249273147);
             }
     );
-    /*
+
+     */
+
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
                 Controller primaryTranslationalForward = Controller.proportional(0.21643388107930342);
@@ -90,7 +100,34 @@ public class Constants {
                 c.naturalStrafeDeceleration.set(72.7278701506202);
             }
     );
-*/
+/*
+    public static ForesightConfig foresightConfig = new ForesightConfig(
+            c -> {
+                Controller primaryTranslationalForward = Controller.proportional(0.24720219938859572);
+                Controller secondaryTranslationalForward = Controller.proportional(0.09133460730966574);
+                Controller primaryTranslationalLateral = Controller.proportional(0.41359897766198517);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.15281377067788074);
+
+                c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
+                c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
+
+                c.coast.set(Controller.proportionalFeedforward(0.013747385771038968));
+                c.brake.set(Controller.proportionalFeedforward(0.011685277905383122));
+
+                c.headingFeedback.set(Controller.proportional(3.641578630990228));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.2813803302361929, -0.07307297866683841));
+
+                c.linearBrakeCoefficients.set(Matrix.diag(0.06539266357424336, 0.03436818139077524));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0018399593272792304, 0.0020633645678502085));
+
+                c.maxAchievableForwardVelocity.set(73.94834866292499);
+                c.maxAchievableStrafeVelocity.set(56.78140608386756);
+                c.naturalForwardDeceleration.set(29.70205447614791);
+                c.naturalStrafeDeceleration.set(69.5223913218207);
+            }
+    );
+
+ */
     public static Follower create(HardwareMap h) {
 
         return new Follower(
