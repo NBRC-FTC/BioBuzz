@@ -36,8 +36,10 @@ public class AutoPlay5 extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
 //                waitMs(18000),
-                follow(follower, startingSpot5ToLoadingZoneMidPoint5()),
+
                 launcher.on(),
+                waitMs(10500),
+                follow(follower, startingSpot5ToLoadingZoneMidPoint5()),
                 waitMs(6500),
                 intake.on(),
                 tubeMotor.on(),
