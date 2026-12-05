@@ -20,14 +20,14 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 import org.firstinspires.ftc.teamcode.subsystems.TubeMotor;
 
-@Autonomous(name = "AutoPlay5", group = "Autonomous")
+@Autonomous(name = "AutoPlay5", group = "Autonomous", preselectTeleOp = "TeleOp - Field Ort")
 public class AutoPlay5 extends LinearOpMode {
 
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     private final Pose startingPoint5 = poseFactory.of(58, 135, 270);
     private final Pose startingMidPoint5 = poseFactory.of(58, 120, 270);
-    private final Pose loadingZoneA = poseFactory.of(20, 120, 0);
+    private final Pose loadingZoneA = poseFactory.of(20, 130, 0);
     private final Pose launchingToLoadingZoneControl1 = poseFactory.of(20.456, 23.0935, 0);
     private Launcher launcher;
     private TubeMotor tubeMotor;
@@ -91,7 +91,8 @@ public class AutoPlay5 extends LinearOpMode {
     }
 
     public Path startingSpot5ToLoadingZoneMidPoint5() {
-        return Paths.line(startingPoint5, startingMidPoint5).linear(startingPoint5, startingMidPoint5);
+        return Paths.line(startingPoint5, startingMidPoint5).linear(startingPoint5, startingMidPoint5)
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.3) );
         //return Paths.curve(startingPoint, launchingToLoadingZoneControl1, loadingZoneB).linear(startingPoint, loadingZoneB);
     }
      public Path startingMidPointSpot5ToLoadingZoneA() {

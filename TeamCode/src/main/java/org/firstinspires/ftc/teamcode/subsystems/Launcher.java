@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Launcher {
     private int velocity = 1020;
-    private boolean activated = false;
+    private boolean activated = true;
     private final DcMotorEx motor;
      public Launcher(HardwareMap hardwareMap){
          motor = hardwareMap.get(DcMotorEx.class, "launcher_motor");

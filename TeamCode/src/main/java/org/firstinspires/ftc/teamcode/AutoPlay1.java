@@ -18,7 +18,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "AutoPlay1", group = "Autonomous")
+@Autonomous(name = "AutoPlay1", group = "Autonomous", preselectTeleOp = "TeleOp - Field Ort")
 public class AutoPlay1 extends LinearOpMode {
 
     private Follower follower;

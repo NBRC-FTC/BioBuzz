@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 import org.firstinspires.ftc.teamcode.subsystems.TubeMotor;
 
-@Autonomous(name = "AutoPlay3", group = "Autonomous")
+@Autonomous(name = "AutoPlay3", group = "Autonomous", preselectTeleOp = "TeleOp - Field Ort")
 public class AutoPlay3 extends LinearOpMode {
 
     private Follower follower;
@@ -29,9 +29,10 @@ public class AutoPlay3 extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose startingPoint = poseFactory.of(58, 9, 90);
+    private final Pose launchingPoint = poseFactory.of(58, 22, 90);
     //private final Pose startingSpot3ToShoot = poseFactory.of(57.9542, 24.1461, 90);
     //private final Pose launchingToLoadingZoneStart = poseFactory.of(57.9542, 24.1461, 90);
-    private final Pose loadingZoneB = poseFactory.of(12, 97, 0);
+    private final Pose loadingZoneB = poseFactory.of(20, 80, 0);
     private final Pose launchingToLoadingZoneControl1 = poseFactory.of(20.456, 23.0935, 0);
     private Launcher launcher;
     private TubeMotor tubeMotor;
@@ -52,7 +53,8 @@ public class AutoPlay3 extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 launcher.on(),
-                waitMs(7000),
+                follow(follower, startingSpotToLaunchingPoint()),
+                waitMs(6000),
                 //one ball
                 tubeMotor.on(),
                 waitMs(250),
@@ -107,11 +109,12 @@ public class AutoPlay3 extends LinearOpMode {
         }
     }
 
-  //  public Path startingSpotToLoadingZoneB() {
-       // return Paths.line(startingPoint, startingSpot3ToShoot).linear(startingPoint, startingSpot3ToShoot);
-  //  }
+    public Path startingSpotToLaunchingPoint() {
+        return Paths.line(startingPoint, launchingPoint).linear(startingPoint, launchingPoint)
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.3));
+    }
     public Path startingSpotToLoadingZoneB() {
-        return Paths.curve(startingPoint, launchingToLoadingZoneControl1, loadingZoneB).linear(startingPoint, loadingZoneB);
+        return Paths.curve(launchingPoint, launchingToLoadingZoneControl1, loadingZoneB).linear(launchingPoint, loadingZoneB);
     }
 }
 
