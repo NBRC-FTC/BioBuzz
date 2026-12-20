@@ -18,6 +18,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 import org.firstinspires.ftc.teamcode.subsystems.TubeMotor;
 
@@ -32,48 +33,30 @@ public class AutoPlay3 extends LinearOpMode {
     private final Pose launchingPoint = poseFactory.of(58, 22, 90);
     //private final Pose startingSpot3ToShoot = poseFactory.of(57.9542, 24.1461, 90);
     //private final Pose launchingToLoadingZoneStart = poseFactory.of(57.9542, 24.1461, 90);
+    private final Pose approachGardenPoint = poseFactory.of(15, 22, 75);
+    private final Pose gardenPoint = poseFactory.of(9, 9, 90);
     private final Pose loadingZoneB = poseFactory.of(20, 80, 0);
     private final Pose launchingToLoadingZoneControl1 = poseFactory.of(20.456, 23.0935, 0);
     private Launcher launcher;
     private TubeMotor tubeMotor;
+    private Intake intake;
 
-    // Autonomous routine
-    /*public Command autoRoutine() {
-        return sequential(
-                launcher.on(),
-                waitMs(3000),
-                tubeMotor.on(),
-                waitMs(3000),
-                launcher.off(),
-                tubeMotor.off(),
-                follow(follower, startingSpotToLoadingZoneB())
-        );
-    }
-*/
     public Command autoRoutine() {
         return sequential(
                 launcher.on(),
                 follow(follower, startingSpotToLaunchingPoint()),
-                waitMs(6000),
+                waitMs(2000),
+                intake.on(),
                 //one ball
                 tubeMotor.on(),
-                waitMs(250),
-                tubeMotor.off(),
-                waitMs(1000),
-                tubeMotor.on(),
-                waitMs(250),
-                tubeMotor.off(),
-                waitMs(1000),
-                tubeMotor.on(),
-                waitMs(250),
-                tubeMotor.off(),
-                waitMs(1000),
-                tubeMotor.on(),
-                waitMs(1000),
-                tubeMotor.off(),
-                waitMs(1000),
+                waitMs(2500),
 
                 launcher.off(),
+                tubeMotor.off(),
+                follow(follower, launchingPointToapproachGardenPoint()),
+                follow(follower, approachGardenPointTogardenPoint()).raceWith(waitMs(5000)),
+                waitMs(5000),
+                intake.off(),
                 follow(follower, startingSpotToLoadingZoneB())
         );
     }
@@ -86,6 +69,8 @@ public class AutoPlay3 extends LinearOpMode {
         follower.update();
         launcher = new Launcher(hardwareMap);
         tubeMotor = new TubeMotor(hardwareMap);
+        intake = new Intake(hardwareMap);
+
         waitForStart();
         schedule(autoRoutine());
 
@@ -99,6 +84,7 @@ public class AutoPlay3 extends LinearOpMode {
             //telemetry.addData("End Y", follower.currentPath().endPose().y());
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
+            telemetry.addData("Launcher velocity", launcher.getVelocity());
 
             if (follower.currentPath() != null) {
                 telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
@@ -113,8 +99,17 @@ public class AutoPlay3 extends LinearOpMode {
         return Paths.line(startingPoint, launchingPoint).linear(startingPoint, launchingPoint)
                 .with(Constants.foresightConfig.maxPathSpeed.at(0.3));
     }
+
     public Path startingSpotToLoadingZoneB() {
-        return Paths.curve(launchingPoint, launchingToLoadingZoneControl1, loadingZoneB).linear(launchingPoint, loadingZoneB);
+        return Paths.curve(gardenPoint, launchingToLoadingZoneControl1, loadingZoneB).linear(gardenPoint, loadingZoneB);
+    }
+
+    public Path launchingPointToapproachGardenPoint() {
+        return Paths.line(launchingPoint, approachGardenPoint).linear(launchingPoint, approachGardenPoint);
+    }
+
+    public Path approachGardenPointTogardenPoint() {
+        return Paths.line(approachGardenPoint, gardenPoint).linear(approachGardenPoint, gardenPoint)
+                .with(Constants.foresightConfig.maxPathSpeed.at(0.3));
     }
 }
-

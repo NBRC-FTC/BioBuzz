@@ -63,6 +63,8 @@ public class TeleOpFieldOrt extends OpMode {
         tubemotor = new TubeMotor(hardwareMap);
         launcher = new Launcher(hardwareMap);
         apriltag = new AprilTagWebcam(hardwareMap, telemetry);
+        Pose cornerPose = new Pose(10.5, 10.5,Math.toRadians(0));
+        follower.setPose(cornerPose);//overides our pose
     }
 
     @Override

@@ -8,6 +8,7 @@ import com.pedropathing.ivy.commands.Commands;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 public class Launcher {
     private int velocity = 1020;
@@ -16,6 +17,8 @@ public class Launcher {
      public Launcher(HardwareMap hardwareMap){
          motor = hardwareMap.get(DcMotorEx.class, "launcher_motor");
          motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(199,0,0,13.95);
+         motor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
      }
     public Command off() {
          return instant(() -> motor.setVelocity(0));

@@ -37,29 +37,18 @@ public class AutoPlay5 extends LinearOpMode {
         return sequential(
 //                waitMs(18000),
 
-                launcher.on(),
-                waitMs(10500),
+
+                waitMs(15000),
                 follow(follower, startingSpot5ToLoadingZoneMidPoint5()),
-                waitMs(6500),
+                launcher.on(),
+                waitMs(2000),
                 intake.on(),
                 tubeMotor.on(),
-                waitMs(250),
-                tubeMotor.off(),
-                waitMs(1000),
-                tubeMotor.on(),
-                waitMs(250),
-                tubeMotor.off(),
-                waitMs(1000),
-                tubeMotor.on(),
-                waitMs(250),
-                tubeMotor.off(),
-                waitMs(1000),
-                tubeMotor.on(),
-                waitMs(1000),
-                tubeMotor.off(),
-                waitMs(1000),
+                waitMs(2500),
+
                 intake.off(),
                 launcher.off(),
+                tubeMotor.off(),
                 follow(follower, startingMidPointSpot5ToLoadingZoneA())
         );
     }
