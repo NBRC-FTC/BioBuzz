@@ -17,6 +17,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.ColorSelection;
 
 @Autonomous(name = "AutoPlay1", group = "Autonomous", preselectTeleOp = "TeleOp - Field Ort")
 public class AutoPlay1 extends LinearOpMode {
@@ -27,6 +28,8 @@ public class AutoPlay1 extends LinearOpMode {
 
     private final Pose start = poseFactory.of(8.0509, 135.4756, 0);
     private final Pose startingSpot1ToLoadingZoneA = poseFactory.of(8.7309, 120.4495, 0);
+
+    private ColorSelection colorSelection;
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -41,6 +44,10 @@ public class AutoPlay1 extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
+        colorSelection = new ColorSelection(this);
+
+        colorSelection.selectColor();
+        colorSelection.displayColor();
 
         waitForStart();
         schedule(autoRoutine());

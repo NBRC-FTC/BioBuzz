@@ -34,6 +34,9 @@ public class Launcher {
     }
 
      */
+    public Command waitForVelociety = Command.build()
+            .setStart(() -> on())
+            .setDone(()-> Math.abs(getTargetVelocity() - getVelocity()) <10);
 
     private void launcherToogle() {
          activated = !activated;

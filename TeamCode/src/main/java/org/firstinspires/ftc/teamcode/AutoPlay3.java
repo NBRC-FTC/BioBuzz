@@ -13,11 +13,15 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
+import android.graphics.Color;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.ColorSelection;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 import org.firstinspires.ftc.teamcode.subsystems.TubeMotor;
@@ -40,12 +44,14 @@ public class AutoPlay3 extends LinearOpMode {
     private Launcher launcher;
     private TubeMotor tubeMotor;
     private Intake intake;
+    private ColorSelection colorSelection;
 
     public Command autoRoutine() {
         return sequential(
                 launcher.on(),
                 follow(follower, startingSpotToLaunchingPoint()),
-                waitMs(2000),
+                //waitMs(2000),
+                launcher.waitForVelociety,
                 intake.on(),
                 //one ball
                 tubeMotor.on(),
@@ -70,6 +76,10 @@ public class AutoPlay3 extends LinearOpMode {
         launcher = new Launcher(hardwareMap);
         tubeMotor = new TubeMotor(hardwareMap);
         intake = new Intake(hardwareMap);
+        colorSelection = new ColorSelection(this);
+
+        colorSelection.selectColor();
+        colorSelection.displayColor();
 
         waitForStart();
         schedule(autoRoutine());

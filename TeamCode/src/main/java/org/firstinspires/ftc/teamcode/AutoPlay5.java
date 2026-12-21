@@ -16,6 +16,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.ColorSelection;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 import org.firstinspires.ftc.teamcode.subsystems.TubeMotor;
@@ -33,6 +34,7 @@ public class AutoPlay5 extends LinearOpMode {
     private TubeMotor tubeMotor;
     private Intake intake;
     // Autonomous routine
+    private ColorSelection colorSelection;
     public Command autoRoutine() {
         return sequential(
 //                waitMs(18000),
@@ -41,7 +43,8 @@ public class AutoPlay5 extends LinearOpMode {
                 waitMs(15000),
                 follow(follower, startingSpot5ToLoadingZoneMidPoint5()),
                 launcher.on(),
-                waitMs(2000),
+                //waitMs(2000),
+                launcher.waitForVelociety,
                 intake.on(),
                 tubeMotor.on(),
                 waitMs(2500),
@@ -62,6 +65,11 @@ public class AutoPlay5 extends LinearOpMode {
         launcher = new Launcher(hardwareMap);
         tubeMotor = new TubeMotor(hardwareMap);
         intake = new Intake(hardwareMap);
+        colorSelection = new ColorSelection(this);
+
+        colorSelection.selectColor();
+        colorSelection.displayColor();
+
         waitForStart();
         schedule(autoRoutine());
 

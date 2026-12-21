@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import static org.firstinspires.ftc.teamcode.subsystems.ColorSelection.ALLIANCE_KEY;
+
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -65,6 +67,12 @@ public class TeleOpFieldOrt extends OpMode {
         apriltag = new AprilTagWebcam(hardwareMap, telemetry);
         Pose cornerPose = new Pose(10.5, 10.5,Math.toRadians(0));
         follower.setPose(cornerPose);//overides our pose
+        if (blackboard.get(ALLIANCE_KEY) == "RED") {
+            alliance = "RED";
+        }else if (blackboard.get(ALLIANCE_KEY) == "BLUE") {
+            alliance = "BLUE";
+        }
+
     }
 
     @Override
@@ -194,7 +202,8 @@ public class TeleOpFieldOrt extends OpMode {
             );
 
             telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
-            follower.manual(powers);
+           //follower.manual(powers);
+            ManualDrive.driveOrHold(follower, powers);
 
             //drive  = -gamepad1.left_stick_y  / 2.0;  // Reduce drive rate to 50%.
           //  strafe = -gamepad1.left_stick_x  / 2.0;  // Reduce strafe rate to 50%.
