@@ -24,9 +24,9 @@ public class TeleOpFieldOrt extends OpMode {
     //  Set the GAIN constants to control the relationship between the measured position error, and how much power is
     //  applied to the drive motors to correct the error.
     //  Drive = Error * Gain    Make these values smaller for smoother control, or larger for a more aggressive response.
-    final double SPEED_GAIN  =  0.5; //0.2; //0.02  ;   //  Forward Speed Control "Gain". e.g. Ramp up to 50% power at a 25 inch error.   (0.50 / 25.0)
+    final double SPEED_GAIN  =  0.3;//0.5 //0.2; //0.02  ;   //  Forward Speed Control "Gain". e.g. Ramp up to 50% power at a 25 inch error.   (0.50 / 25.0)
     final double STRAFE_GAIN =  0.1; //0.015 ;   //  Strafe Speed Control "Gain".  e.g. Ramp up to 37% power at a 25 degree Yaw error.   (0.375 / 25.0)
-    final double TURN_GAIN   =  0.5; // 0.15; //0.01  ;   //  Turn Control "Gain".  e.g. Ramp up to 25% power at a 25 degree error. (0.25 / 25.0)
+    final double TURN_GAIN   =  0.3;//0.5 // 0.15; //0.01  ;   //  Turn Control "Gain".  e.g. Ramp up to 25% power at a 25 degree error. (0.25 / 25.0)
 
     final double MAX_AUTO_SPEED = 0.5;    //  Clip the approach speed to this max value (adjust for your robot)
     final double MAX_AUTO_STRAFE= 0.5;    //  Clip the strafing speed to this max value (adjust for your robot)
@@ -56,6 +56,9 @@ public class TeleOpFieldOrt extends OpMode {
     double  drive           = 0;        // Desired forward power/speed (-1 to +1)
     double  strafe          = 0;        // Desired strafe power/speed (-1 to +1)
     double  turn            = 0;        // Desired turning power/speed (-1 to +1)
+
+    private double loopTime = 0.0;
+    private double targetTime = 0;
 
     @Override
     public void init() {
@@ -141,6 +144,7 @@ public class TeleOpFieldOrt extends OpMode {
             targetBearing = clusterDet.ftcPose.bearing;
             targetYaw     = clusterDet.ftcPose.yaw;
             targetFound = true;
+            targetTime = System.currentTimeMillis();
             //break;  // don't look any further.
         }
 
@@ -165,7 +169,7 @@ public class TeleOpFieldOrt extends OpMode {
             // Determine heading, range and Yaw (tag image rotation) error so we can use them to control the robot automatically.
             double  rangeError      = targetRange - DESIRED_DISTANCE;
             double  headingError    = targetBearing;
-            double  yawError        = targetYaw;
+            //double  yawError        = targetYaw;
 
             // Use the speed and turn "gains" to calculate how we want the robot to move.
             //drive  = Range.clip(rangeError * SPEED_GAIN, -MAX_AUTO_SPEED, MAX_AUTO_SPEED);
@@ -182,7 +186,43 @@ public class TeleOpFieldOrt extends OpMode {
             );
 
             telemetry.addData("Auto","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
-        } else {
+        } else if (gamepad1.right_trigger_pressed) {
+
+            if ((System.currentTimeMillis() - targetTime) < 50) {
+                //targetTime
+                // System.nanoTime();
+
+                // Determine heading, range and Yaw (tag image rotation) error so we can use them to control the robot automatically.
+                double rangeError = targetRange - DESIRED_DISTANCE;
+                double headingError = targetBearing;
+                //double  yawError        = targetYaw;
+
+                // Use the speed and turn "gains" to calculate how we want the robot to move.
+                //drive  = Range.clip(rangeError * SPEED_GAIN, -MAX_AUTO_SPEED, MAX_AUTO_SPEED);
+                //turn   = Range.clip(headingError * TURN_GAIN, -MAX_AUTO_TURN, MAX_AUTO_TURN) ;
+                drive = Range.clip(rangeError * SPEED_GAIN * speed, -MAX_AUTO_SPEED, MAX_AUTO_SPEED);
+                turn = Range.clip(headingError * TURN_GAIN * speed, -MAX_AUTO_TURN, MAX_AUTO_TURN);
+                strafe = -gamepad1.left_stick_x * speed;
+                // strafe = Range.clip(-yawError * STRAFE_GAIN, -MAX_AUTO_STRAFE, MAX_AUTO_STRAFE);
+
+                follower.manual(
+                        drive,
+                        strafe,
+                        turn
+                );
+
+                telemetry.addData("Auto", "Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
+
+            } else {
+                follower.manual(
+                        0,
+                        0,
+                        0
+                );
+                telemetry.addLine("Old April Tag Seen");
+            }
+
+        }else {
             // drive using manual POV Joystick mode.  Slow things down to make the robot more controlable.
 
             drive = -gamepad1.left_stick_y  * speed;
@@ -228,5 +268,14 @@ public class TeleOpFieldOrt extends OpMode {
         //telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
         telemetry.addData("launcher actual velocity", launcher.getVelocity());
         telemetry.addData("launcher target velocity", launcher.getTargetVelocity());
+        telemetry.addData("Loop Hz", getHz());
     }
+
+    public double getHz() {
+        double loop = System.nanoTime();
+        double hz = 1000000000 / (loop - loopTime);
+        loopTime = loop;
+        return hz;
+    }
+
 }
