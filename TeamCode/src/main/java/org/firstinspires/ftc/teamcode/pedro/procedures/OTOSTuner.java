@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.pedro.procedures;
 
 import com.pedropathing.math.Pose;
+import com.pedropathing.math.Vector2D;
 import com.pedropathing.revhub.localizers.OTOSConfig;
 import com.pedropathing.revhub.localizers.OTOSLocalizer;
 import com.pedropathing.tuning.autotune.Inputs;
@@ -44,11 +45,28 @@ public class OTOSTuner extends Procedure {
         }
 
         Double angularScalar = runOpMode(new OTOSAngularScalar(name.get(), turns.get(),offsetAngle.get()));
+        if (angularScalar == null) {
+            abort("Angular scalar stage measured no rotation. Spin the robot " + turns.get() + " full rotations, then press Stop.");
+            return;
+        }
+        if (outOfRange(angularScalar)) {
+            abort("Angular scalar " + angularScalar + " out of range, run again.");
+            return;
+        }
+
         Double linearScalar = runOpMode(new OTOSLinearScalar(name.get(), distance.get(),offsetAngle.get()));
+        if (linearScalar == null) {
+            abort("Linear scalar stage measured no forward travel. Push the robot forward " + distance.get() + " inches, then press Stop.");
+            return;
+        }
+        if (outOfRange(linearScalar)) {
+            abort("Linear scalar " + linearScalar + " out of range, check push distance.");
+            return;
+        }
 
         List<Double> offsets = runOpMode(new OTOSOffsets(name.get(), linearScalar, angularScalar, offsetAngle.get()));
         if (offsets == null) {
-            abort("Offset stage ended without a saved pose. Rotate the robot 180 degrees about the robot center, then press Stop.");
+            abort("Offset stage ended without a saved pose. Rotate the robot about 180 degrees around the robot center, then press Stop.");
             return;
         }
 
@@ -68,6 +86,9 @@ public class OTOSTuner extends Procedure {
                 "});");
     }
 
+    private boolean outOfRange(double scalar) {
+        return scalar < 0.873 || scalar > 1.127;
+    }
 }
 
 class OTOSLinearScalar extends TuningOpMode<Double> {
@@ -218,7 +239,10 @@ class OTOSOffsets extends TuningOpMode<List<Double>> {
 
         while (!isStopRequested()) {
             localizer.update();
-            position = localizer.pose();
+            if (!isStopRequested()) {
+                position = localizer.pose();
+            }
+
             telemetry.addData("x", localizer.pose().x());
             telemetry.addData("y", localizer.pose().y());
             telemetry.addData("heading", Math.toDegrees(localizer.pose().heading()));
@@ -228,7 +252,7 @@ class OTOSOffsets extends TuningOpMode<List<Double>> {
         if (position == null) {
             return null;
         }
-
+        Vector2D offset = AutoOffsets.turnOffset(position);
         return List.of(-position.x() / 2.0, -position.y() / 2.0, Math.toRadians(offsetAngle));
     }
 }
