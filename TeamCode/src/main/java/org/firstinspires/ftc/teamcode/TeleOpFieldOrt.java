@@ -9,12 +9,14 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
+import org.firstinspires.ftc.teamcode.subsystems.Led;
 import org.firstinspires.ftc.teamcode.subsystems.TubeMotor;
 import org.firstinspires.ftc.teamcode.subsystems.AprilTagWebcam;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
+import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.util.Range;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp - Field Ort")
@@ -42,6 +44,8 @@ public class TeleOpFieldOrt extends OpMode {
     public TubeMotor tubemotor;
     public Launcher launcher;
     public AprilTagWebcam apriltag;
+
+    public Led led;
     private boolean targetFound  = false;    // Set to true when an AprilTag/Cluster target is detected
     private String targetName    = "none";
     //private int    targetID      = 0;
@@ -68,6 +72,8 @@ public class TeleOpFieldOrt extends OpMode {
         tubemotor = new TubeMotor(hardwareMap);
         launcher = new Launcher(hardwareMap);
         apriltag = new AprilTagWebcam(hardwareMap, telemetry);
+        led = new Led(hardwareMap);
+
         Pose cornerPose = new Pose(10.5, 10.5,Math.toRadians(0));
         follower.setPose(cornerPose);//overides our pose
         if (blackboard.get(ALLIANCE_KEY) == "RED") {
@@ -75,6 +81,7 @@ public class TeleOpFieldOrt extends OpMode {
         }else if (blackboard.get(ALLIANCE_KEY) == "BLUE") {
             alliance = "BLUE";
         }
+        led.showRed();
 
     }
 
@@ -145,6 +152,7 @@ public class TeleOpFieldOrt extends OpMode {
             targetYaw     = clusterDet.ftcPose.yaw;
             targetFound = true;
             targetTime = System.currentTimeMillis();
+            led.showGreen();
             //break;  // don't look any further.
         }
 
@@ -185,6 +193,8 @@ public class TeleOpFieldOrt extends OpMode {
                     turn
             );
 
+            led.showGreen();
+
             telemetry.addData("Auto","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
         } else if (gamepad1.right_trigger_pressed) {
 
@@ -212,6 +222,7 @@ public class TeleOpFieldOrt extends OpMode {
                 );
 
                 telemetry.addData("Auto", "Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
+                led.showGreen();
 
             } else {
                 follower.manual(
@@ -220,6 +231,7 @@ public class TeleOpFieldOrt extends OpMode {
                         0
                 );
                 telemetry.addLine("Old April Tag Seen");
+                led.showRed();
             }
 
         }else {
@@ -244,6 +256,8 @@ public class TeleOpFieldOrt extends OpMode {
             telemetry.addData("Manual","Drive %5.2f, Strafe %5.2f, Turn %5.2f ", drive, strafe, turn);
            //follower.manual(powers);
             ManualDrive.driveOrHold(follower, powers);
+
+            led.showRed();
 
             //drive  = -gamepad1.left_stick_y  / 2.0;  // Reduce drive rate to 50%.
           //  strafe = -gamepad1.left_stick_x  / 2.0;  // Reduce strafe rate to 50%.
@@ -279,3 +293,4 @@ public class TeleOpFieldOrt extends OpMode {
     }
 
 }
+
